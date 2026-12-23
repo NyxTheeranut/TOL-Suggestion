@@ -1160,12 +1160,12 @@ body:not(.role-mgr) .section-nav { display: none !important; }
 
 /* ---- sign-in card (same layout as Inventory) ---- */
 .login-gate { background: var(--page); padding: 24px; }
-.login-card { width: min(420px, 100%); max-width: none; text-align: left; display: grid; gap: 14px; padding: 28px 28px 24px;
+.login-card { width: min(420px, 100%); max-width: none; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px 28px 24px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lift); }
-.gate-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.gate-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.gate-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.gate-brand { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; min-width: 0; }
 .gate-brand b { font: 700 17px/1.2 var(--font-head); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
-.gate-brand span { color: var(--text-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gate-brand span { color: var(--text-3); font-size: 13px; }
 .gate-theme { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 10px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); font: 500 13px var(--font-body); cursor: pointer; white-space: nowrap; }
 .gate-theme:hover { background: var(--panel-2); }
@@ -1177,7 +1177,7 @@ body:not(.role-mgr) .section-nav { display: none !important; }
 .login-status.error { color: var(--st-crit); font-weight: 500; }
 .login-spinner { margin: 0 0 6px; border-color: var(--line); border-top-color: var(--accent); }
 .login-card .gate-foot { font-size: 13px; color: var(--text-3); border-top: 1px solid var(--line); padding-top: 12px; }
-@media (max-width: 420px) { .gate-brand span { display: none; } .login-card { padding: 24px 20px 20px; } }
+@media (max-width: 420px) { .login-card { padding: 24px 20px 20px; } }
 
   </style>
   </head>
@@ -3021,7 +3021,8 @@ body:not(.role-mgr) .section-nav { display: none !important; }
           return;
         }
         google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleSignIn });
-        google.accounts.id.renderButton(document.getElementById("gsiButton"), { theme: "outline", size: "large", shape: "pill", text: "signin_with", locale: "th", width: 300 });
+        const gsiEl = document.getElementById("gsiButton");
+        google.accounts.id.renderButton(gsiEl, { theme: "outline", size: "large", shape: "pill", text: "signin_with", locale: "th", width: Math.min(300, gsiEl.clientWidth || 300) });
       });
 
       /* ===== mock data (local preview only) ===== */
